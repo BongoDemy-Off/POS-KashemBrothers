@@ -1,0 +1,232 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and role information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "manager", "salesman", "godown"] },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "status", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product inventory details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "subCategory": { "type": "string" },
+        "variant": { "type": "string" },
+        "wholesalePrice": { "type": "number" },
+        "retailPrice": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "stockShop": { "type": "number" },
+        "stockGodown1": { "type": "number" },
+        "stockGodown2": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["name", "category", "wholesalePrice", "retailPrice", "purchasePrice", "stockShop", "stockGodown1", "stockGodown2", "createdAt", "createdBy"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "type": { "type": "string", "enum": ["wholesale", "retail"] },
+        "totalDue": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["name", "phone", "type", "totalDue", "createdAt", "createdBy"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Supplier details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "totalDue": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["name", "phone", "totalDue", "createdAt", "createdBy"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Sales record",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "type": { "type": "string", "enum": ["wholesale", "retail"] },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "productId": { "type": "string" },
+              "name": { "type": "string" },
+              "qty": { "type": "number" },
+              "price": { "type": "number" },
+              "total": { "type": "number" }
+            },
+            "required": ["productId", "name", "qty", "price", "total"]
+          }
+        },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "paid": { "type": "number" },
+        "due": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "bkash", "nagad", "bank", "check"] },
+        "date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["completed", "order"] },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["type", "items", "subtotal", "discount", "total", "paid", "due", "paymentMethod", "date", "status", "createdBy"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Purchase record",
+      "type": "object",
+      "properties": {
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "productId": { "type": "string" },
+              "name": { "type": "string" },
+              "qty": { "type": "number" },
+              "price": { "type": "number" },
+              "total": { "type": "number" }
+            },
+            "required": ["productId", "name", "qty", "price", "total"]
+          }
+        },
+        "total": { "type": "number" },
+        "paid": { "type": "number" },
+        "due": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["supplierId", "supplierName", "items", "total", "paid", "due", "date", "createdBy"]
+    },
+    "StockTransfer": {
+      "title": "Stock Transfer",
+      "description": "Stock transfer between locations",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "fromLocation": { "type": "string", "enum": ["shop", "godown1", "godown2"] },
+        "toLocation": { "type": "string", "enum": ["shop", "godown1", "godown2"] },
+        "quantity": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["completed"] },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["productId", "productName", "fromLocation", "toLocation", "quantity", "date", "status", "createdBy"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment record for customer or supplier",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["customer_receive", "supplier_pay"] },
+        "entityId": { "type": "string" },
+        "entityName": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["cash", "bkash", "nagad", "bank", "check"] },
+        "date": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["type", "entityId", "entityName", "amount", "method", "date", "createdBy"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Staff attendance record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["present", "absent", "leave"] },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["userId", "userName", "date", "status", "createdBy"]
+    },
+    "Salary": {
+      "title": "Salary",
+      "description": "Staff salary record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "month": { "type": "string" },
+        "amount": { "type": "number" },
+        "paidDate": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["userId", "userName", "month", "amount", "paidDate", "createdBy"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Product inventory"
+    },
+    "/customers/{customerId}": {
+      "schema": "Customer",
+      "description": "Customer details"
+    },
+    "/suppliers/{supplierId}": {
+      "schema": "Supplier",
+      "description": "Supplier details"
+    },
+    "/sales/{saleId}": {
+      "schema": "Sale",
+      "description": "Sales records"
+    },
+    "/purchases/{purchaseId}": {
+      "schema": "Purchase",
+      "description": "Purchase records"
+    },
+    "/stockTransfers/{transferId}": {
+      "schema": "StockTransfer",
+      "description": "Stock transfer records"
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Payment records"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "Attendance",
+      "description": "Attendance records"
+    },
+    "/salaries/{salaryId}": {
+      "schema": "Salary",
+      "description": "Salary records"
+    }
+  }
+}
